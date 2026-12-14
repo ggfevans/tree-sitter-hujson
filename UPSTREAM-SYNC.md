@@ -8,7 +8,7 @@ The HuJSON grammar is derived from `tree-sitter-json`. Upstream changes (new nod
 
 ## Fork Provenance
 
-Forked from `tree-sitter/tree-sitter-json` at commit `254c42a6476413b776221e03982ac8ae159eeb72`.
+Forked from `tree-sitter/tree-sitter-json` at commit `001c28d7a29832b06b0e831ec77845553c89b56d`.
 
 ## JWCC Modifications
 

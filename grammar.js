@@ -5,7 +5,7 @@
  * @author Gareth Evans (HuJSON fork)
  * @license MIT
  *
- * Forked from tree-sitter-json at commit 001c28d7a29832b06b0e831ec77845553c89b56d.
+ * Forked from tree-sitter-json at commit 254c42a6476413b776221e03982ac8ae159eeb72.
  * Modification: commaSep/commaSep1 helpers tolerate an optional trailing comma
  * per the JWCC (JSON With Commas and Comments) specification.
  *

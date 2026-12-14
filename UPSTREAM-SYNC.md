@@ -8,7 +8,7 @@ The HuJSON grammar is derived from `tree-sitter-json`. Upstream changes (new nod
 
 ## Fork Provenance
 
-Forked from `tree-sitter/tree-sitter-json` at commit `001c28d7a29832b06b0e831ec77845553c89b56d`.
+Forked from `tree-sitter/tree-sitter-json` at commit `254c42a6476413b776221e03982ac8ae159eeb72`.
 
 ## JWCC Modifications
 
@@ -123,3 +123,9 @@ Each record follows this format:
 **Upstream HEAD**: `001c28d7a29832b06b0e831ec77845553c89b56d`
 **Last synced**: `001c28d7a29832b06b0e831ec77845553c89b56d`
 **Result**: No upstream changes since fork. Grammar is up-to-date.
+
+### 2026-12-14
+
+**Upstream HEAD**: `254c42a6476413b776221e03982ac8ae159eeb72`
+**Last synced**: `254c42a6476413b776221e03982ac8ae159eeb72`
+**Result**: Merged f1e4160 (allow plus-signed exponents) and 254c42a (exponent tests). The grammar already accepted `+` in exponents (`optional(choice('+', '-'))`), so no grammar change was needed; the upstream exponent corpus test was ported. Closes #88.

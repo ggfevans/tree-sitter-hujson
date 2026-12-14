@@ -6,7 +6,7 @@
 
 - Node.js 18+
 - `tree-sitter-cli`, pinned to the version CI uses:
-  `npm install -g tree-sitter-cli@0.26.9`
+  `npm install -g tree-sitter-cli@0.27.0`
 
 ### Build and test
 

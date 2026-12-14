@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Security
+
+- Updated `serde_json` in `Cargo.lock` from 1.0.150 to 1.0.157 to pick up fixes for RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659 (resolves the Scorecard Vulnerabilities alert).
+
+### Documentation
+
+- Recorded the 2026-12 upstream sync with tree-sitter-json (now at 254c42a), ported its exponent corpus test, and updated the `tree-sitter-cli` version in `CONTRIBUTING.md` to 0.27.0. The grammar already accepted plus-signed exponents. (#88)
+
 ### CI
 
 - Bumped the CI and release workflows from Node 22 to Node 24 (LTS), whose bundled npm 11.9.0 already meets the node-gyp ≥ 12.1.0 (Visual Studio 2026) and OIDC Trusted Publishing (npm ≥ 11.5.1) minimums, and removed the now-unnecessary `npm install -g npm` self-upgrade steps — eliminating the unpinnable npm command that OSSF Scorecard flags under Pinned-Dependencies.

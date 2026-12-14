@@ -6,9 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.2.1]
+
 ### Security
 
 - Updated `serde_json` in `Cargo.lock` from 1.0.150 to 1.0.157 to pick up fixes for RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659 (resolves the Scorecard Vulnerabilities alert).
+
+### Changed
+
+- Widened the Rust `tree-sitter` dependency range to `>=0.23, <0.28`, so the crate now builds against tree-sitter 0.27. (#107)
 
 ### Documentation
 
@@ -133,7 +139,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Highlight, brackets, indents, and outline queries.
 - Corpus tests and an example `examples/sample.hujson`.
 
-[Unreleased]: https://github.com/ggfevans/tree-sitter-hujson/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/ggfevans/tree-sitter-hujson/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/ggfevans/tree-sitter-hujson/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/ggfevans/tree-sitter-hujson/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/ggfevans/tree-sitter-hujson/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/ggfevans/tree-sitter-hujson/compare/v1.0.0...v1.0.1

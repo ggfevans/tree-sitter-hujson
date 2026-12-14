@@ -79,7 +79,7 @@ Markdown code blocks fenced as ` ```hujson ` are highlighted in editors that res
 
 ## Provenance
 
-Forked from [`tree-sitter/tree-sitter-json`](https://github.com/tree-sitter/tree-sitter-json) at commit [`001c28d`](https://github.com/tree-sitter/tree-sitter-json/commit/001c28d7a29832b06b0e831ec77845553c89b56d). The upstream grammar already supported comments, so HuJSON support needed only two changes:
+Forked from [`tree-sitter/tree-sitter-json`](https://github.com/tree-sitter/tree-sitter-json) at commit [`001c28d`](https://github.com/tree-sitter/tree-sitter-json/commit/001c28d7a29832b06b0e831ec77845553c89b56d), last synced with upstream `254c42a`. The upstream grammar already supported comments, so HuJSON support needed only two changes:
 
 1. **Trailing commas.** The `commaSep` helper now allows an optional trailing comma:
 

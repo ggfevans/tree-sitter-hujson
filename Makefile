@@ -1,4 +1,8 @@
-VERSION := 1.2.1
+VERSION := 1.3.0
+
+# This makefile's own path. Must be set before any include: MAKEFILES entries
+# come first in MAKEFILE_LIST, so lastword (not firstword) is this file.
+THIS_MAKEFILE := $(lastword $(MAKEFILE_LIST))
 
 LANGUAGE_NAME := tree-sitter-hujson
 
@@ -78,7 +82,7 @@ ifneq ($(STRIP),)
 	$(STRIP) $@
 endif
 
-$(LANGUAGE_NAME).pc: bindings/c/$(LANGUAGE_NAME).pc.in
+$(LANGUAGE_NAME).pc: bindings/c/$(LANGUAGE_NAME).pc.in $(THIS_MAKEFILE)
 	sed  -e 's|@URL@|$(PARSER_URL)|' \
 		-e 's|@VERSION@|$(VERSION)|' \
 		-e 's|@LIBDIR@|$(LIBDIR)|' \

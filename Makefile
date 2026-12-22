@@ -78,7 +78,7 @@ ifneq ($(STRIP),)
 	$(STRIP) $@
 endif
 
-$(LANGUAGE_NAME).pc: bindings/c/$(LANGUAGE_NAME).pc.in Makefile
+$(LANGUAGE_NAME).pc: bindings/c/$(LANGUAGE_NAME).pc.in $(firstword $(MAKEFILE_LIST))
 	sed  -e 's|@URL@|$(PARSER_URL)|' \
 		-e 's|@VERSION@|$(VERSION)|' \
 		-e 's|@LIBDIR@|$(LIBDIR)|' \

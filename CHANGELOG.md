@@ -15,7 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - Error recovery now keeps the text of an unclosed string instead of discarding it, so editors can still target it while a file is mid-edit (for example to redact a secret value). `"abc` at the document root becomes `(string (string_content) (MISSING "\""))`; `[1, "abc`, `{"secret": "abc` and similar nested cases leave a `(string_content)` under `ERROR`; an unclosed first element of a root array (`["abc`) leaves a `"string_text"` leaf directly under `ERROR`. Previously these produced an `ERROR` with no node for the text at all. Added `test/corpus/error_recovery.txt` covering these trees and the (unchanged) recovery of unfinished object keys. (#120)
-- `make install` no longer installs a stale `tree-sitter-hujson.pc`: the pkg-config file now rebuilds whenever the `Makefile` changes (for example after `scripts/bump-version.sh` updates `VERSION`), not only when its `.pc.in` template does.
+- `make install` no longer installs a stale `tree-sitter-hujson.pc`: the pkg-config file now rebuilds whenever the makefile in use changes (for example after `scripts/bump-version.sh` updates `VERSION`), not only when its `.pc.in` template does.
 
 ## [1.2.1]
 

@@ -55,7 +55,7 @@ static const char * const ts_symbol_names[] = {
   [anon_sym_LBRACK] = "[",
   [anon_sym_RBRACK] = "]",
   [anon_sym_DQUOTE] = "\"",
-  [aux_sym_string_content_token1] = "string_content_token1",
+  [aux_sym_string_content_token1] = "string_text",
   [sym_escape_sequence] = "escape_sequence",
   [sym_number] = "number",
   [sym_true] = "true",
@@ -136,7 +136,7 @@ static const TSSymbolMetadata ts_symbol_metadata[] = {
     .named = false,
   },
   [aux_sym_string_content_token1] = {
-    .visible = false,
+    .visible = true,
     .named = false,
   },
   [sym_escape_sequence] = {

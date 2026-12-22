@@ -229,15 +229,20 @@
         "type": "CHOICE",
         "members": [
           {
-            "type": "IMMEDIATE_TOKEN",
+            "type": "ALIAS",
             "content": {
-              "type": "PREC",
-              "value": 1,
+              "type": "IMMEDIATE_TOKEN",
               "content": {
-                "type": "PATTERN",
-                "value": "[^\\\\\"\\u0000-\\u001f]+"
+                "type": "PREC",
+                "value": 1,
+                "content": {
+                  "type": "PATTERN",
+                  "value": "[^\\\\\"\\u0000-\\u001f]+"
+                }
               }
-            }
+            },
+            "named": false,
+            "value": "string_text"
           },
           {
             "type": "SYMBOL",

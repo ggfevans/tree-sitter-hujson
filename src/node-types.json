@@ -177,6 +177,10 @@
     "named": true
   },
   {
+    "type": "string_text",
+    "named": false
+  },
+  {
     "type": "true",
     "named": true
   },

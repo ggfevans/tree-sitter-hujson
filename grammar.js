@@ -14,7 +14,9 @@
  * predates upstream commit 001c28d — upstream now uses a hidden
  * `_string_content` with `string_content`/`escape_sequence` as siblings.
  * The nested shape is a deliberate divergence (zed-hujson queries depend on
- * it); see UPSTREAM-SYNC.md's divergence table.
+ * it); see UPSTREAM-SYNC.md's divergence table. The text runs inside
+ * `string_content` are aliased to the anonymous `string_text` leaf so error
+ * recovery keeps the text of unclosed strings (see the rule's comment).
  *
  * @see {@link https://github.com/tailscale/hujson|HuJSON}
  * @see {@link https://nigeltao.github.io/blog/2021/json-with-commas-comments.html|JWCC spec}
@@ -67,8 +69,14 @@ module.exports = grammar({
       seq('"', $.string_content, '"'),
     ),
 
+    // The literal-text runs are aliased to the anonymous `string_text` node so
+    // they are visible (but unnamed) leaves. A hidden leaf costs nothing inside
+    // an ERROR, so tree-sitter's recovery would always prefer to drop the text
+    // of an unclosed string (`["abc`, `{"k": "abc`) rather than keep it as a
+    // `string_content` node or close it with a MISSING `"`. Named trees for
+    // valid input are unchanged.
     string_content: $ => repeat1(choice(
-      token.immediate(prec(1, /[^\\"\u0000-\u001f]+/)),
+      alias(token.immediate(prec(1, /[^\\"\u0000-\u001f]+/)), 'string_text'),
       $.escape_sequence,
     )),
 

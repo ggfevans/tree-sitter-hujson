@@ -1,0 +1,146 @@
+==================
+Unclosed string at document root
+==================
+
+"abc
+
+---
+
+(document
+  (string
+    (string_content)
+    (MISSING """)))
+
+==================
+Unclosed string as first element of root array
+==================
+
+["abc
+
+---
+
+(document
+  (ERROR))
+
+==================
+Unclosed string after array element
+==================
+
+[1, "abc
+
+---
+
+(ERROR
+  (number)
+  (string_content))
+
+==================
+Unclosed string in multi-line array
+==================
+
+[
+"secret",
+"abc
+
+---
+
+(ERROR
+  (string
+    (string_content))
+  (string_content))
+
+==================
+Unclosed string as object value
+==================
+
+{"secret": "abc
+
+---
+
+(ERROR
+  (string
+    (string_content))
+  (string_content))
+
+==================
+Unclosed string as nested object value
+==================
+
+{"a": {"b": "abc
+
+---
+
+(ERROR
+  (string
+    (string_content))
+  (string
+    (string_content))
+  (string_content))
+
+==================
+Unclosed string before further members
+==================
+
+{"a": "abc
+, "b": 1}
+
+---
+
+(document
+  (object
+    (pair
+      key: (string
+        (string_content))
+      value: (string
+        (string_content)
+        (MISSING """)))
+    (pair
+      key: (string
+        (string_content))
+      value: (number))))
+
+==================
+Unfinished key after a pair
+==================
+
+{"key":1,"next"
+
+---
+
+(document
+  (ERROR
+    (pair
+      key: (string
+        (string_content))
+      value: (number))
+    (string
+      (string_content))))
+
+==================
+Key without colon or value in closed object
+==================
+
+{"key"}
+
+---
+
+(document
+  (object
+    (ERROR
+      (string
+        (string_content)))))
+
+==================
+Key with colon but no value
+==================
+
+{"key":}
+
+---
+
+(document
+  (object
+    (pair
+      key: (string
+        (string_content))
+      value: (MISSING number))))

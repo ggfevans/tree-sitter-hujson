@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The literal-text runs inside `string_content` are now visible anonymous `string_text` leaves (previously a hidden token). Named trees for valid HuJSON are unchanged, but each `string_content` now has `string_text` children alongside any `escape_sequence` nodes, and `node-types.json` lists the new anonymous type. Code that walks all children (not just named ones) or matches the `_` wildcard will see them.
+
+### Fixed
+
+- Error recovery now keeps the text of an unclosed string instead of discarding it, so editors can still target it while a file is mid-edit (for example to redact a secret value). `"abc` at the document root becomes `(string (string_content) (MISSING "\""))`; `[1, "abc`, `{"secret": "abc` and similar nested cases leave a `(string_content)` under `ERROR`; an unclosed first element of a root array (`["abc`) leaves a `"string_text"` leaf directly under `ERROR`. Previously these produced an `ERROR` with no node for the text at all. Added `test/corpus/error_recovery.txt` covering these trees and the (unchanged) recovery of unfinished object keys.
+
 ## [1.2.1]
 
 ### Security
